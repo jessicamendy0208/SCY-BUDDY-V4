@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>SciBuddy – Mécanique Terminale Spé Physique</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f0f4f8; padding:20px; margin:0;}
+.container { max-width: 1000px; margin:auto; background:#fff; padding:30px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.1);}
+h1,h2,h3,h4 { color:#1a73e8; }
+p,li { color:#444; line-height:1.6; }
+ul,ol { margin-left:20px; }
+.card { background:#eef7ff; padding:20px; border-radius:10px; margin-top:15px;}
+.exercise { background:#fffbe6; padding:20px; border-radius:10px; margin-top:15px; border-left:5px solid #fbbc04;}
+.steps, .hint, .correction { background:#e6fff2; padding:15px; border-radius:10px; margin-top:10px; display:none;}
+button { margin-top:10px; padding:8px 12px; border:none; border-radius:6px; background:#1a73e8; color:white; cursor:pointer; font-weight:bold;}
+button:hover { background:#1666c1;}
+input {padding:6px 10px; border-radius:6px; border:1px solid #ccc; width:80px; margin-right:10px;}
+.chat-box { background:#fff3f0; padding:20px; border-radius:10px; margin-top:25px;}
+.chat-messages { max-height:300px; overflow-y:auto; border:1px solid #ccc; padding:10px; border-radius:6px; background:#fff;}
+.chat-input { margin-top:10px; display:flex; gap:10px;}
+.chat-input input { flex:1; padding:8px; border-radius:6px; border:1px solid #ccc;}
+.footer { text-align:center; color:#555; margin-top:40px; font-size:0.9em;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📐🧠 SciBuddy – Mécanique Terminale Spé Physique</h1>
+<p style="text-align:center;">Cours complets, exercices types Bac & Chat IA interactif</p>
+
+<!-- SOMMAIRE -->
+<div class="card">
+<h2>📖 Sommaire – Mécanique</h2>
+<ul>
+  <li><a href="#constantes">Constantes en mécanique</a></li>
+  <li><a href="#vecteurs">Vecteurs et forces</a></li>
+  <li><a href="#mouvements">Mouvements et équations horaires</a></li>
+  <li><a href="#energie">Énergie et travail</a></li>
+  <li><a href="#loisNewton">Lois de Newton</a></li>
+  <li><a href="#exercices">Exercices types Bac</a></li>
+  <li><a href="#chat">Chat IA interactif</a></li>
+</ul>
+</div>
+
+<!-- CONSTANTES -->
+<div class="card" id="constantes">
+<h2>🔹 Constantes en mécanique</h2>
+<h3>g – Accélération de la pesanteur</h3>
+<p>g ≈ 9,81 m/s². Sert pour poids, chute libre, énergie potentielle.</p>
+<h3>π – Pi</h3>
+<p>π ≈ 3,1416. Utilisé pour les mouvements circulaires et moments.</p>
+<h3>k – Constante de ressort</h3>
+<p>F = k × Δx. Force exercée par un ressort.</p>
+<h3>m – Masse</h3>
+<p>Utilisée dans toutes les formules : F = m × a, Ec = ½ m v², Ep = m g h.</p>
+<h3>μ – Coefficient de frottement</h3>
+<p>Ff = μ × N</p>
+<h3>θ – Angle entre force et déplacement</h3>
+<p>Travail W = F × d × cosθ</p>
+</div>
+
+<!-- VECTEURS ET FORCES -->
+<div class="card" id="vecteurs">
+<h2>🔹 Vecteurs et forces</h2>
+<p>Un vecteur a <strong>intensité</strong>, <strong>direction</strong> et <strong>sens</strong>. Exemple : force, vitesse, accélération.</p>
+<p>Pour résoudre les forces : projeter sur les axes x et y et appliquer ΣF = m × a.</p>
+</div>
+
+<!-- MOUVEMENTS -->
+<div class="card" id="mouvements">
+<h2>🔹 Mouvements 1D & 2D</h2>
+<h3>1D – Mouvement rectiligne</h3>
+<p>Équation : x(t) = x0 + v0 t + ½ a t²</p>
+<p>Vitesse : v = v0 + a t</p>
+<h3>2D – Mouvement avec vecteurs</h3>
+<p>Position : r(t) = x(t) i + y(t) j</p>
+<p>Vitesse : v(t) = dx/dt i + dy/dt j</p>
+<p>Accélération : a(t) = dv/dt i + dv/dt j</p>
+</div>
+
+<!-- ÉNERGIE -->
+<div class="card" id="energie">
+<h2>🔹 Énergie et travail</h2>
+<p>Ec = ½ m v² ; Ep = m g h ; Travail W = F × d × cosθ ; Conservation : Eméc = Ec + Ep = constante</p>
+</div>
+
+<!-- LOIS DE NEWTON -->
+<div class="card" id="loisNewton">
+<h2>🔹 Lois de Newton</h2>
+<p>1ère : inertie, 2ème : ΣF = m × a, 3ème : action/réaction</p>
+</div>
+
+<!-- EXERCICES -->
+<div class="card" id="exercices">
+<h2>✏️ Exercices types Bac</h2>
+
+<!-- Exercice 1 – guidé -->
+<div class="exercise">
+<h4>Exercice 1 – Chute libre (Guidé)</h4>
+<p>Une pierre de 3 kg tombe du toit de 5 m. Calculer v finale.</p>
+<button onclick="toggleDisplay('stepsChute1')">Voir étapes</button>
+<div class="steps" id="stepsChute1">
+<p>1️⃣ h = 5 m, g = 9,81 m/s²</p>
+<p>2️⃣ v² = 0 + 2 g h → v = √(2 × 9,81 × 5) ≈ 9,9 m/s</p>
+<button onclick="toggleDisplay('correctionChute1')">Afficher correction</button>
+</div>
+<div class="correction" id="correctionChute1">
+<p>✅ Vitesse finale ≈ 9,9 m/s</p>
+</div>
+</div>
+
+<!-- Exercice 2 – Lampe-indice -->
+<div class="exercise">
+<h4>Exercice 2 – Hockey sur gazon (Lampe-indice)</h4>
+<p>Une balle de 0,4 kg est frappée avec 20 N sur 2 m. Calculer l'accélération et vitesse finale.</p>
+<button onclick="toggleDisplay('hintHockey')">💡 Indice</button>
+<div class="hint" id="hintHockey">
+<p>1️⃣ Identifier m = 0,4 kg<br>
+2️⃣ F = 20 N<br>
+3️⃣ a = F/m → a = 20/0,4 = 50 m/s²<br>
+4️⃣ v² = 0 + 2 a d → v = √(2 × 50 × 2) = √200 ≈ 14,14 m/s</p>
+</div>
+<input type="text" id="exHockey" placeholder="v (m/s)">
+<button onclick="checkExHockey()">Valider</button>
+<div class="correction" id="correctionHockey">
+<p>✅ Accélération : 50 m/s² <br>Vitesse finale : 14,14 m/s</p>
+</div>
+</div>
+
+<!-- Exercice 3 – Autonome -->
+<div class="exercise">
+<h4>Exercice 3 – Plan incliné (Autonome)</h4>
+<p>Une masse 2 kg sur plan incliné 30° sans frottement. Calculer a et v après 3 m.</p>
+<button onclick="toggleDisplay('hintIncline')">💡 Indice</button>
+<div class="hint" id="hintIncline">
+<p>1️⃣ ΣF = m g sinθ<br>2️⃣ a = ΣF/m<br>3️⃣ v² = 0 + 2 a d</p>
+</div>
+<input type="text" id="exIncline" placeholder="a (m/s²)">
+<button onclick="checkExIncline()">Valider</button>
+<div class="correction" id="correctionIncline">
+<p>✅ a ≈ 9,81 × 0,5 = 4,905 m/s²<br>Vitesse ≈ √(2 × 4,905 × 3) ≈ 5,42 m/s</p>
+</div>
+</div>
+</div>
+
+<!-- CHAT IA -->
+<div class="card" id="chat">
+<h2>💬 Chat IA interactif</h2>
+<p>Pose ta question sur la mécanique, l’IA te répond étape par étape.</p>
+<div class="chat-box">
+<div class="chat-messages" id="chatMessages"></div>
+<div class="chat-input">
+<input type="text" id="chatInput" placeholder="Pose ta question ici">
+<button onclick="sendChat()">Envoyer</button>
+</div>
+</div>
+</div>
+
+<div class="footer">
+<p>SciBuddy – Plateforme pédagogique Terminale Spé Physique – © 2026</p>
+</div>
+
+<script>
+// Toggle affichage des étapes / corrections / indices
+function toggleDisplay(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+// Chat IA simulé
+function sendChat() {
+  const input = document.getElementById("chatInput");
+  const msg = input.value.trim();
+  if (!msg) return;
+  const chatBox = document.getElementById("chatMessages");
+  const userMsg = `<p><strong>👤 Toi:</strong> ${msg}</p>`;
+  chatBox.innerHTML += userMsg;
+
+  let answer = "";
+  if (msg.toLowerCase().includes("force")) {
+    answer = "Pour les forces, identifie intensité, direction et sens. ΣF = m × a s'applique.";
+  } else if (msg.toLowerCase().includes("newton")) {
+    answer = "Lois de Newton : 1) inertie, 2) ΣF = m×a, 3) action/réaction. Applique étape par étape.";
+  } else if (msg.toLowerCase().includes("energie")) {
+    answer = "Énergie mécanique : Ec = ½ m v², Ep = m g h, travail W = F d cosθ. Conservation : Eméc = constante.";
+  } else if (msg.toLowerCase().includes("vecteur") || msg.toLowerCase().includes("mouvement")) {
+    answer = "Vecteurs : intensité, direction, sens. Mouvements : x(t)=x0+v0 t+½ a t², v = v0+a t";
+  } else {
+    answer = "Précise le thème : force, Newton, mouvement, énergie, vitesse, accélération, travail...";
+  }
+  chatBox.innerHTML += `<p><strong>🤖 SciBuddy:</strong> ${answer}</p>`;
+  chatBox.scrollTop = chatBox.scrollHeight;
+  input.value = "";
+}
+
+// Vérification exercices
+function checkExHockey() {
+  const val = parseFloat(document.getElementById('exHockey').value);
+  const corr = 14.14;
+  alert(val && Math.abs(val-corr)<0.1 ? "✅ Correct !" : "❌ Essaie encore ou regarde l'indice !");
+}
+
+function checkExIncline() {
+  const val = parseFloat(document.getElementById('exIncline').value);
+  const corr = 4.905;
+  alert(val && Math.abs(val-corr)<0.1 ? "✅ Correct !" : "❌ Essaie encore ou regarde l'indice !");
+}
+</script>
+</body>
+</html>
+
+
